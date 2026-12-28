@@ -41,6 +41,7 @@ class ConversationEntry:
 
     conversation_id: str
     service: Any
+    base_system_prompt: str | None = None
     lock: threading.Lock = field(default_factory=threading.Lock)
     closing: bool = False
 
@@ -273,9 +274,14 @@ class SessionManager:
                         break
 
                 service = service_factory()
+                conversation = getattr(service, "conversation", None)
+                base_system_prompt = getattr(conversation, "system_prompt", None)
+                if not isinstance(base_system_prompt, str):
+                    base_system_prompt = None
                 entry = ConversationEntry(
                     conversation_id=conversation_id,
                     service=service,
+                    base_system_prompt=base_system_prompt,
                 )
                 session.close_requested_at = None
                 session.last_activity_at = self._clock()

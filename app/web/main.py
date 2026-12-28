@@ -738,6 +738,19 @@ def create_app(
                 conversation_id,
                 blocking=False,
             ) as entry:
+                language = request.headers.get("x-hadota-language", "ar").lower()
+                if language not in {"ar", "en"}:
+                    language = "ar"
+                language_instruction = (
+                    "Respond in English for this turn. "
+                    "Keep responding in English unless the user asks for another language."
+                    if language == "en"
+                    else "أجب باللغة العربية لهذه الرسالة، وواصل بالعربية ما لم يطلب المستخدم لغة أخرى."
+                )
+                base_system_prompt = entry.base_system_prompt or ""
+                entry.service.conversation.set_system_prompt(
+                    f"{base_system_prompt}\n\n{language_instruction}".strip()
+                )
                 result = await run_sync_operation_to_completion(
                     entry.service.send_message,
                     payload.content,

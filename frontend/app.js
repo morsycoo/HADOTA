@@ -100,6 +100,7 @@
       ...options,
       headers: {
         ...(state.sessionId ? { "X-Hadota-Session": state.sessionId } : {}),
+        "X-Hadota-Language": state.language,
         ...(options.body ? { "Content-Type": "application/json" } : {}),
         ...(options.headers || {})
       }
@@ -552,11 +553,10 @@
     syncBusyUI();
   });
 
-  document.querySelectorAll("[data-prompt]").forEach((button) => {
+  document.querySelectorAll("[data-prompt-key]").forEach((button) => {
     button.addEventListener("click", () => {
-      input.value = button.dataset.prompt || "";
-      resizeInput();
-      input.focus();
+      const prompt = button.dataset.prompt || "";
+      if (prompt) sendMessage(prompt);
     });
   });
 
