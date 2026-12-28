@@ -1,21 +1,22 @@
 <div align="center">
   
-  # حَدُّوتَة | HADOTA
-  ### From tokenization experiments to a hardened local AI assistant
+  # حَدُّوتَة | HADOTA · [Live Demo](https://hadota-ai.vercel.app/)
+  ### From local Ollama experiments to a public, bilingual AI assistant
 
-  <img src="assets/HADOTA_حَدُّوتَة.png" alt="HADOTA (حَدُّوتَة) — Your Local AI Assistant" width="900">
+  <img src="assets/HADOTA_حَدُّوتَة.png" alt="HADOTA (حَدُّوتَة) — Arabic and English AI Assistant" width="900">
 </p>
   <p>
     <a href="https://github.com/morsycoo/HADOTA"><img alt="Repository" src="https://img.shields.io/badge/Project-HADOTA-171717?style=for-the-badge&logo=github&logoColor=white"></a>
     <img alt="Python 3.13" src="https://img.shields.io/badge/Python-3.13-3776AB?style=for-the-badge&logo=python&logoColor=white">
     <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white">
-    <img alt="Ollama" src="https://img.shields.io/badge/Ollama-Local_Inference-black?style=for-the-badge">
+    <img alt="Ollama local runtime" src="https://img.shields.io/badge/Local-Ollama-black?style=for-the-badge">
+    <img alt="Groq hosted runtime" src="https://img.shields.io/badge/Public-Groq-F55036?style=for-the-badge">
     <img alt="Qwen" src="https://img.shields.io/badge/Model-Qwen3.8%3A27B-7C3AED?style=for-the-badge">
   </p>
   <p>
-    <img alt="Tests" src="https://img.shields.io/badge/Tests-366%20passed-2E8B57?style=for-the-badge">
-    <img alt="Coverage" src="https://img.shields.io/badge/Coverage-91%25-2E8B57?style=for-the-badge">
-    <img alt="Deployment" src="https://img.shields.io/badge/Deployment-Local--First-D4A85A?style=for-the-badge">
+    <img alt="Historical HADOTA tests" src="https://img.shields.io/badge/HADOTA%20local%20suite-366%20passed-2E8B57?style=for-the-badge">
+    <img alt="Historical Python coverage" src="https://img.shields.io/badge/Recorded%20Python%20coverage-91%25-2E8B57?style=for-the-badge">
+    <img alt="Deployment" src="https://img.shields.io/badge/Public%20demo-Vercel-D4A85A?style=for-the-badge">
   </p>
   <p>
     <a href="#live-demo">Live Demo</a> ·
@@ -35,39 +36,39 @@
 More than just an assistant, HADOTA aims to create a personal space for curiosity, whether you're discovering a new concept, asking questions, exploring complex topics, or simply thinking out loud.
 HADOTA brings the spirit of a curious storyteller to local AI.
 
-HADOTA is a locally run Arabic/English chat application. It serves a small browser UI and a FastAPI API from one origin, while using the existing local Ollama runtime and the configured `qwen3.8:27b` model. The web app currently uses a **non-streaming request/response path**; streaming in the browser is not claimed as complete.
+HADOTA is an Arabic/English chat application with two runtime paths. The local workflow serves a browser UI and FastAPI API together and runs `qwen3.8:27b` through Ollama on the user's machine. The public demo is hosted on Vercel and calls Groq's hosted `qwen/qwen3.8-27b` model through a server-side HTTPX adapter. The browser sends messages only to HADOTA's API; it never receives the Groq API key or calls the model provider directly.
 
 The project is deliberately more than a chat window. Across a month of development, the work progressed from understanding how text becomes tokens, through real generation and decoding experiments, into a modular Ollama runtime, structured output validation, prompt-regression evaluation, and a responsive FastAPI web application with explicit session and resource controls.
 
-> **Project status:** HADOTA has been exercised locally on Windows with a real Ollama model and an automated test suite. This repository does **not** claim public deployment, cloud hosting, production certification, persistent database storage, or browser-based streaming. Public sharing is intentionally deferred.
+> **Project status:** The public demo is live at [hadota-ai.vercel.app](https://hadota-ai.vercel.app/). Local Ollama remains available for development. The demo uses temporary in-memory sessions, has no account system or durable database, and is a portfolio demo rather than a production-certified service. Browser chat responses are not streamed.
 
 ### At a glance
 
 | | Project detail |
 |---|---|
-| **Product** | حَدُّوتَة — HADOTA Local AI Assistant |
-| **Experience** | Arabic-first chat with Arabic, English, and mixed-language prompts |
-| **Web application** | FastAPI + Uvicorn, serving the UI and API on one origin |
-| **Model runtime** | Ollama running locally |
-| **Model used in the recorded environment** | `qwen3.8:27b` (approximately 17 GB as reported by Ollama) |
+| **Product** | حَدُّوتَة — HADOTA public AI assistant, with a local Ollama workflow |
+| **Experience** | Bilingual Arabic/English interface, language-aware replies, prompt suggestions, and voice dictation |
+| **Public deployment** | [Vercel live demo](https://hadota-ai.vercel.app/) |
+| **Public inference** | Groq hosted API through the custom HTTPX runtime adapter |
+| **Public model** | `qwen/qwen3.8-27b` |
+| **Local inference** | Ollama with `qwen3.8:27b` (about 17 GB in the recorded setup) |
 | **Core language** | Python 3.13 |
 | **Frontend** | HTML, CSS, vanilla JavaScript |
 | **Conversation storage** | Temporary in-memory sessions and conversation histories |
-| **Web response mode** | Non-streaming request/response |
-| **Recorded verification snapshot** | 366 tests passed, 3 real-Ollama smoke tests passed, 91% reported coverage |
+| **Web response mode** | Completed request/response; public mode hides the local continuation action |
+| **Recorded local verification snapshot** | 366 HADOTA tests passed, 3 real-Ollama smoke tests passed, 91% Python coverage reported in the historical closeout |
 
 ### Free hosted demo option
 
-The web app can use either local Ollama or a hosted Groq runtime. See
-[`docs/FREE_LIVE_DEMO.md`](docs/FREE_LIVE_DEMO.md) and `render.yaml` for the
-free-tier demo setup. Provider quotas and free hosting behavior can change;
-keep the Groq key in server-side secret settings only.
+The local and public runtime setup, response-limit difference, and current Vercel environment are described in [`docs/FREE_LIVE_DEMO.md`](docs/FREE_LIVE_DEMO.md). Provider quotas and hosting behavior can change; keep the Groq key in server-side secret settings only.
 
 The figures above describe a specific recorded run and development environment. They are evidence from that run, not a promise that every machine, dependency set, or future revision will produce identical results.
 
 ---
 
 ## Live Demo
+
+Open the deployed app: **[https://hadota-ai.vercel.app/](https://hadota-ai.vercel.app/)**. It runs the public Groq-backed runtime; no local model download is required to try the demo.
 
 ### Watch HADOTA in Action
 
@@ -107,8 +108,8 @@ A model that produces text is only one part of a usable AI application. A depend
 
 HADOTA brings those concerns together:
 
-- **Local inference:** the browser talks to FastAPI; the backend talks to Ollama. The browser does not call the model server directly.
-- **Modular runtime design:** the app uses typed generation contracts and an `OllamaRuntime` adapter instead of spreading Ollama-specific HTTP details throughout the application.
+- **Provider boundary:** the browser talks to FastAPI; the backend selects local Ollama or hosted Groq. The browser does not call either model provider directly.
+- **Modular runtime design:** the app uses typed generation contracts and separate `OllamaRuntime` and `GroqRuntime` HTTPX adapters instead of spreading provider-specific payloads throughout the application.
 - **Token-aware context:** the project studies tokenization and includes context-window management so conversation history can be selected within a configured budget.
 - **Structured responses:** JSON mode and JSON Schema generation are followed by application-side parsing and validation.
 - **Failure-aware history:** incomplete or failed assistant turns are not treated as successful answers; retry paths are designed to avoid duplicate visible user messages.
@@ -130,14 +131,21 @@ flowchart TB
     SM[SessionManager<br/>ownership, TTL, per-session caps]
     CS[ConversationService<br/>turn lifecycle + rollback]
     CTX[Conversation + prompt/context management<br/>history, token budget, prompt building]
-    RT[OllamaRuntime<br/>HTTP adapter + normalized results]
-    OL[Ollama local API<br/>127.0.0.1:11434]
-    Q[Qwen model<br/>qwen3.8:27b]
+    RT[Typed runtime interface]
+    OR[OllamaRuntime<br/>local HTTPX adapter]
+    GR[GroqRuntime<br/>hosted HTTPX adapter]
+    OL[Ollama API<br/>127.0.0.1:11434]
+    G[Groq API<br/>server-side credentials]
+    QL[Local Qwen<br/>qwen3.8:27b]
+    QP[Hosted Qwen<br/>qwen/qwen3.8-27b]
 
     U --> UI
     UI <-->|Same-origin HTTP + tab-scoped anonymous session ID| API
-    API --> MW --> SM --> CS --> CTX --> RT --> OL --> Q
-    Q --> OL --> RT --> CS --> API --> UI
+    API --> MW --> SM --> CS --> CTX --> RT
+    RT --> OR --> OL --> QL
+    RT --> GR --> G --> QP
+    QL --> OL --> OR --> CS
+    QP --> G --> GR --> CS --> API --> UI
 ```
 
 ### What happens when a user sends a message?
@@ -164,21 +172,23 @@ flowchart TD
 
 | Component | Owns | Deliberately does not own |
 |---|---|---|
-| `frontend/` | Rendering, user interactions, navigation, retry and continuation UI | Direct communication with Ollama or authoritative session ownership |
+| `frontend/` | Rendering, bilingual interactions, browser speech-to-text, navigation, and retry UI | Direct communication with Ollama/Groq or authoritative session ownership |
 | `app/web/main.py` | FastAPI lifecycle, middleware and HTTP routes | Model-specific response parsing spread across route handlers |
 | `app/web/sessions.py` | Anonymous sessions, conversation ownership, expiry, locks and limits | Durable database persistence |
 | `app/services/conversation_service.py` | Conversation turns, prompt/runtime orchestration, completion checks, commit/rollback | Browser DOM or HTTP presentation details |
 | `app/prompt_builder.py` + `app/context/` | Prompt formatting, token counting and context-budget selection | Claims about internal model tensors not exposed by the runtime |
 | `app/runtime/ollama_runtime.py` | Ollama HTTP calls, option mapping, streaming normalization, metadata and runtime failures | UI logic or session cookies |
+| `app/runtime/groq_runtime.py` | OpenAI-compatible hosted completions, request mapping, response normalization and provider errors | Browser-visible credentials or UI logic |
 | Ollama | Local model execution | Web session management or frontend state |
+| Groq | Hosted model inference for the public demo | Browser-visible credentials or local session state |
 
 ### Process and data boundaries
 
 - The intended web bind is `127.0.0.1:8000`; Ollama normally serves its local API on port `11434`.
-- FastAPI serves both the frontend and API on the same origin in the local workflow.
+- FastAPI serves the frontend and API from the same application. In production, Vercel hosts that app and the configured Groq runtime performs inference.
 - Sessions and conversation histories are stored in process memory. Restarting the web process clears them.
-- No database, user account system, hosted inference endpoint, or cross-device history is part of the current scope.
-- Runtime/service streaming exists in the lower-level integration, but **the browser chat path is non-streaming**: the UI receives the completed response as one request/response operation.
+- No database, user account system, or cross-device history is part of the current scope. The hosted inference endpoint is used only by the server-side Groq adapter.
+- Runtime/service streaming exists for supported local Ollama operations, but **the browser chat path is non-streaming**: the UI receives a completed response as one request/response operation.
 
 ---
 
@@ -187,9 +197,13 @@ flowchart TD
 ### Chat and interaction
 
 - Arabic-first interface with mixed Arabic/English prompts.
+- Arabic and English UI toggle; the selected language is sent with each API request and guides the assistant's reply language.
+- Microphone dictation in supported browsers: speech recognition follows the selected interface language, fills the composer, and sends the transcript automatically.
+- Browser speech recognition is browser-managed and may depend on browser/provider support and microphone permission; HADOTA sends the resulting text to its backend, not a recorded audio file.
 - New-chat workflow and a list of conversations for the current anonymous session.
 - Retrieval and deletion of conversations after server-side ownership checks.
 - Busy, error, retry, copy-response, and available-continuation interactions.
+- Local Ollama can expose a continuation action when generation reaches its local token limit. Public mode hides that action and uses a larger configured output budget so a reply normally arrives in one response.
 - Navigation-aware completion: when a response finishes after the user switches views, the active conversation can be reloaded so the completed answer appears in the right place.
 - Retry behavior designed to reuse the existing user-message element rather than render a duplicate.
 - Responsive layout checked at desktop and a narrow viewport.
@@ -203,6 +217,7 @@ flowchart TD
 - Best-effort page-close signaling with a grace period; idle and absolute expiry remain authoritative fallbacks.
 - Explicit session termination through the session API.
 - In-memory history is temporary and is not a durable personal knowledge base.
+- Vercel serverless instances can have separate in-memory state. This demo is suitable for low-traffic portfolio use; dependable multi-instance sessions and rate limits need shared storage.
 
 **Privacy guidance:** do not submit passwords, API keys, confidential business data, or other secrets. This project has not undergone an independent security certification and is not presented as suitable for regulated or sensitive workloads.
 
@@ -219,7 +234,7 @@ flowchart TD
 
 ## The engineering journey
 
-This section is the heart of the repository: seven focused stages, each extending the knowledge and implementation developed before it. The first six stages are documented in Jupyter notebooks; the final stage applies those foundations to the HADOTA web experience and its local closeout.
+This section is the heart of the repository: seven focused stages, each extending the knowledge and implementation developed before it. The first six stages are documented in Jupyter notebooks; the final stage applies those foundations to the browser app, local Ollama workflow, and public Groq-backed demo.
 
 ### 1 — LLM fundamentals and tokenization
 
@@ -367,12 +382,19 @@ This is an example of the tested contract shape, not a claim about one fixed res
 **Work completed**
 
 - Built the Arabic-first browser interface and same-origin FastAPI API.
+- Added an Arabic/English interface toggle and pass the selected response language to the backend.
+- Made suggested prompts submit as messages and added the HADOTA favicon for browser tabs.
+- Added browser speech-to-text dictation with localized permission, unsupported-browser, and no-speech feedback.
 - Added anonymous sessions, server-side conversation ownership, conversation listing, and new-chat actions.
+- Isolated temporary anonymous sessions per page/tab so refreshes and reopened links start with a fresh chat.
 - Added a page-close signal with a grace period, explicit session ending, idle expiry, and absolute expiry.
 - Added request-body and message-size limits, active-session and conversation caps, sliding-window rate limits, per-conversation operation controls, and a global generation slot.
 - Hardened conversation-history reads and writes against races between HTTP handlers, worker threads, generation completion, retry, deletion, and session cleanup.
 - Added rollback of failed/incomplete turns and guarded busy responses to avoid duplicate turns or unbounded model work.
 - Made `/api/health` a web-process liveness check and `/api/ready` a runtime/model readiness check.
+- Added a Groq HTTPX runtime adapter for the public Vercel deployment, while retaining the local Ollama runtime.
+- Configured public responses with a larger output-token budget and suppressed the continuation button in public mode; the local Ollama workflow retains its continuation behavior.
+- Deployed the public app at [hadota-ai.vercel.app](https://hadota-ai.vercel.app/).
 - Added request correlation IDs and safer validation/error responses.
 - Captured the welcome screen, narrow viewport, and a real local-model conversation.
 
@@ -393,10 +415,10 @@ This is an example of the tested contract shape, not a claim about one fixed res
 |---|---|---|
 | Language | Python 3.13 | Backend, runtime integration, CLI, tests |
 | Web framework | FastAPI | API routes, request validation, app lifecycle |
-| ASGI server | Uvicorn | Serves the local web application |
-| Inference runtime | Ollama | Runs the language model locally and exposes its HTTP API |
-| Language model | `qwen3.8:27b` | Local text generation in the recorded development setup |
-| HTTP client | `httpx` | Runtime adapter communication with Ollama |
+| ASGI server | Uvicorn locally; Vercel Python runtime for the public app | Serves the FastAPI application |
+| Inference runtimes | Ollama locally; Groq hosted API publicly | Selectable provider behind a typed runtime boundary |
+| Language models | `qwen3.8:27b` locally; `qwen/qwen3.8-27b` publicly | Local and hosted Qwen inference |
+| HTTP client | `httpx` | Runtime adapter communication with Ollama or Groq |
 | Data contracts | Pydantic | Request/result schemas and value validation |
 | Structured data | `jsonschema` | JSON Schema validation |
 | Token counting | `tokenizers` + local Qwen tokenizer assets | Context-window accounting |
@@ -410,6 +432,7 @@ This is an example of the tested contract shape, not a claim about one fixed res
 | HTML | Semantic UI structure and accessible controls |
 | CSS | Dark visual system, layout, states and responsive behavior |
 | Vanilla JavaScript | API calls, conversation state, rendering, retry, continuation and navigation updates |
+| Browser SpeechRecognition API | Optional microphone dictation to text in supporting browsers |
 | DOMPurify | Sanitization dependency in the local frontend asset setup |
 | `marked` | Markdown parser dependency if the matching vendor asset is present and wired into the current build |
 | Node.js | `node --check frontend/app.js` syntax check; not needed to serve the app |
@@ -433,7 +456,7 @@ The exact frontend rendering behavior depends on which local vendor assets are p
 
 ## Reliability and security engineering
 
-The web layer was intentionally designed with bounded local use in mind. The settings below are the documented defaults from the closeout guide; they are guardrails, not measured capacity limits or proof of production readiness.
+The web layer uses request and generation guardrails in both local and public modes. The settings below are documented local defaults; they are not measured capacity limits or proof of production readiness.
 
 ### Resource policy
 
@@ -455,7 +478,7 @@ The web layer was intentionally designed with bounded local use in mind. The set
 | Method | Route | Purpose |
 |---|---|---|
 | `GET` | `/api/health` | Web-process liveness; not dependent on an active generation |
-| `GET` | `/api/ready` | Checks local runtime connectivity and configured model readiness |
+| `GET` | `/api/ready` | Checks connectivity and readiness for the configured runtime/model |
 | `POST` | `/api/session` | Creates a fresh anonymous session and returns its ID |
 | `POST` | `/api/session/close` | Best-effort page-close signal with a grace period |
 | `DELETE` | `/api/session` | Ends the caller's current session |
@@ -463,17 +486,17 @@ The web layer was intentionally designed with bounded local use in mind. The set
 | `GET` | `/api/conversations` | Lists conversations owned by the caller |
 | `GET` | `/api/conversations/{conversation_id}` | Retrieves an owned conversation |
 | `DELETE` | `/api/conversations/{conversation_id}` | Deletes an owned conversation; may reject a busy operation |
-| `POST` | `/api/conversations/{conversation_id}/continue` | Continues an incomplete answer when continuation is available |
+| `POST` | `/api/conversations/{conversation_id}/continue` | Continues an incomplete answer when available in local mode; public UI does not expose this action |
 | `POST` | `/api/conversations/{conversation_id}/messages` | Sends a user message and waits for the completed response |
 
-The route list reflects the documented local web application. The current source schemas and decorators remain authoritative if routes change later.
+The route list reflects the current API. Continuation remains available to the local workflow; public responses hide its availability so the hosted chat shows a single response action.
 
 ### Error and state-handling principles
 
 - **`409 Conflict`:** a conversation is already busy or a continuation state is not valid for the current operation.
 - **`413 Payload Too Large`:** the request body exceeds the configured cap.
 - **`429 Too Many Requests`:** session/process rate limit or the global generation slot is busy.
-- **`503 Service Unavailable`:** local inference is unavailable or the generation did not complete successfully.
+- **`503 Service Unavailable`:** the configured inference provider is unavailable or the generation did not complete successfully.
 - **Generic validation errors:** invalid payload details are not echoed unnecessarily to the caller.
 - **Request correlation:** response request IDs help connect a caller-visible failure with server-side diagnostics.
 - **Turn rollback:** incomplete, failed or invalid responses are not stored as successful assistant answers.
@@ -521,9 +544,9 @@ This distinction keeps the project technically honest and makes the experiment n
 
 | Check | Result | What it means |
 |---|---:|---|
-| Full automated suite | **366 passed** in **84.15 s** | All collected tests in that recorded full-suite run passed |
+| HADOTA full automated suite | **366 passed** in **84.15 s** | Historical local HADOTA-only full-suite run; not a count for other projects or the later hosted deployment |
 | Real Ollama smoke tests | **3 passed** in **37.38 s** | The configured local runtime/model completed the selected smoke tests |
-| Overall coverage | **91%** | Recorded coverage report: 1,504 statements, 142 missed |
+| Python coverage | **91%** | Historical local report over 1,504 Python statements (142 missed); does not measure frontend JavaScript, browser speech recognition, Groq/Vercel behavior, or live model quality |
 | Python compilation | Passed | `compileall` completed for the checked application/test paths |
 | JavaScript syntax | Passed | `node --check frontend/app.js` passed |
 | Dependency consistency | Passed | `pip check` reported no broken requirements |
@@ -534,6 +557,8 @@ This distinction keeps the project technically honest and makes the experiment n
 | Conversation screenshot | Captured | The closeout run recorded a real local-model reply |
 
 These measurements come from the local Windows environment and the supplied closeout output. They are a historical evidence snapshot, not a guarantee of the present machine state or of performance on another system.
+
+The closeout report stored in this repository records **366 HADOTA tests** and **91% Python coverage** for that historical run. Totals from other projects or integrated test suites are not included or combined with those HADOTA figures here.
 
 ### Re-run the checks
 
@@ -645,7 +670,8 @@ HADOTA/
 │   │   └── window_manager.py          # Token-budget-aware context selection
 │   ├── runtime/
 │   │   ├── base.py                    # Runtime interface
-│   │   ├── ollama_runtime.py          # Ollama HTTP adapter
+│   │   ├── ollama_runtime.py          # Local Ollama HTTP adapter
+│   │   ├── groq_runtime.py            # Hosted Groq HTTP adapter
 │   │   └── exceptions.py              # Normalized runtime failure types
 │   ├── services/
 │   │   └── conversation_service.py    # Turn lifecycle and generation orchestration
@@ -696,7 +722,7 @@ The primary settings are defined in `app/config.py`. These are the documented lo
 | `KEEP_ALIVE` | `5m` | Ollama model retention setting |
 | `THINK` | `false` | Thinking option where supported |
 | `NUM_CTX` | `4096` | Configured context window |
-| `MAX_NEW_TOKENS` | `512` | Web generation output budget in documented closeout config |
+| `MAX_NEW_TOKENS` | `512` locally; `2048` in the current Vercel Production environment | Output-token budget. The schema accepts up to `4096`; public mode hides continuation, while local Ollama can offer continuation after a length stop. |
 | `TEMPERATURE` | `0.0` | Generation temperature |
 | `PUBLIC_MODE` | `false` | Keep disabled for local-only use |
 | `COOKIE_SECURE` | `false` locally | Local HTTP cookie policy; public mode requires secure cookies |
@@ -713,25 +739,28 @@ The primary settings are defined in `app/config.py`. These are the documented lo
 | `GLOBAL_GENERATION_RATE_LIMIT_WINDOW_SECONDS` | `60` | Global rate window |
 | `MAX_ACTIVE_GENERATIONS` | `1` | Global concurrent-generation limit |
 
-These are resource guardrails, not measured throughput limits. Public mode has additional validation requirements, but public exposure is outside the scope of this project closeout.
+These are resource guardrails, not measured throughput limits. Public Vercel values are configured separately in the project environment and are not embedded in this table as local defaults.
 
 ---
 
 ## Known limitations and deliberately deferred work
 
-- **Local-only application:** cloud hosting and public internet access are not part of the current implementation.
+- **Low-traffic public demo:** Vercel and Groq host the live portfolio demo. Free-tier quotas and availability can change, and the current deployment is not a production service commitment.
 - **No durable sessions:** session state and conversation history are held in process memory and disappear when the server process restarts.
+- **Serverless memory scope:** separate Vercel instances can have separate session and rate-limit state; reliable multi-instance use requires shared storage and shared rate limiting.
 - **No account system:** sessions are anonymous and temporary.
 - **No browser streaming:** the browser chat uses completed request/response calls even though the runtime/service layer supports streaming generation.
+- **Output can still reach its cap:** public mode uses a 2048-token output budget and hides continuation; exceptionally long responses may still stop at that limit. Local Ollama retains its continuation action.
+- **Speech recognition varies:** microphone dictation depends on browser support, network/provider behavior, language availability, and microphone permission. The normal text composer remains available.
 - **Upstream inference cancellation:** cancelling the HTTP/request coroutine does not guarantee that inference already started inside Ollama is cancelled. The application protects its state/resource lifecycle while work is still running.
-- **Model and hardware dependency:** response quality, startup cost, and latency depend on the local Ollama process, model artifact, hardware, and workload.
+- **Runtime-dependent behavior:** local startup and latency depend on Ollama, the model artifact, hardware, and workload. Public latency and availability depend on Vercel, Groq, and their current quotas.
 - **Tokenizer parity uncertainty:** the recorded tokenizer/config vocabulary difference of 276 was not resolved, and tokenizer counts should be interpreted for the specific tokenizer artifact used.
 - **No raw logits from tested endpoint:** synthetic logits are explanatory experiments only.
 - **Structured output is not truth verification:** schema checks constrain shape and types, not factual accuracy.
 - **Regression coverage is bounded:** the live default run selected six of ten documented cases; assertions and human review are not interchangeable.
 - **Performance observations are not controlled benchmarks:** individual TTFT, chunk intervals, and generation durations vary and should not be generalized from one or two runs.
 - **Frontend Markdown assets:** rich Markdown rendering depends on the expected local vendor assets being included; do not assume optional rendering dependencies exist if the file is absent.
-- **No production certification:** the work provides meaningful local hardening and test evidence, but does not claim a formal external security audit or public production readiness.
+- **No production certification:** the work provides local hardening and a deployed demo, but does not claim a formal external security audit or production readiness.
 
 ---
 
@@ -759,7 +788,8 @@ These are resource guardrails, not measured throughput limits. Public mode has a
 | [`notebooks/05_end_to_end_local_ai_assistant.ipynb`](notebooks/05_end_to_end_local_ai_assistant.ipynb) | CLI end-to-end integration and prompt-format audit |
 | [`notebooks/06_regression_evaluation_and_hardening.ipynb`](notebooks/06_regression_evaluation_and_hardening.ipynb) | Prompt-regression audit and incomplete-generation hardening |
 | [`docs/README_07_hadota_web_chat.md`](docs/README_07_hadota_web_chat.md) | Browser lifecycle, session safety, and API hardening |
-| [`docs/README_08_HADOTA.md`](docs/README_08_HADOTA.md) | Closeout status, local setup, settings, and route documentation |
+| [`docs/README_08_HADOTA.md`](docs/README_08_HADOTA.md) | Original local closeout, local setup, settings, and route documentation |
+| [`docs/FREE_LIVE_DEMO.md`](docs/FREE_LIVE_DEMO.md) | Current public Vercel/Groq setup, local/public differences, output budgets, and speech behavior |
 | [`data/prompt_regression_cases.json`](data/prompt_regression_cases.json) | The prompt-regression cases used by the live runner |
 | [`data/generation_benchmark_prompts.json`](data/generation_benchmark_prompts.json) | Generation prompts for recorded experiments |
 | [`reports/`](reports/) | Generated test reports, screenshots, and logs if present in this checkout |
