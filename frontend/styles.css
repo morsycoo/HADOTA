@@ -58,6 +58,19 @@ button:focus-visible, textarea:focus-visible, a:focus-visible {
 .eyebrow { color: var(--gold); font-size: 11px; }
 .topbar-title strong { font-size: 15px; font-weight: 500; }
 .topbar-badge { color: var(--muted); font-size: 11px; }
+.topbar-actions { display: flex; align-items: center; gap: 14px; }
+.language-toggle {
+  border: 1px solid var(--line); border-radius: 8px; background: var(--panel);
+  color: var(--text); padding: 7px 11px; font-size: 11px;
+}
+.language-toggle:hover { border-color: var(--gold); }
+.lang-en .sidebar { border-left: 0; border-right: 1px solid var(--line); }
+.lang-en .conversation-item,
+.lang-en .sidebar-footer .text-button,
+.lang-en .suggestions,
+.lang-en .suggestions button { text-align: left; }
+.lang-en .status-dot { margin-left: 0; margin-right: 7px; }
+.lang-en .new-chat span { margin-left: 0; margin-right: 8px; }
 .transcript { width: 100%; max-width: 920px; margin: 0 auto; padding: 35px 30px 20px; flex: 1; }
 .welcome { max-width: 650px; margin: 7vh auto 35px; text-align: center; }
 .welcome-emblem { width: 61px; height: 61px; margin: 0 auto 24px; border-radius: 19px; font-size: 34px; }

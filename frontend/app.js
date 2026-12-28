@@ -9,8 +9,80 @@
     activeRequests: new Set(),
     sessionReady: false,
     sessionId: null,
-    closing: false
+    closing: false,
+    language: (() => {
+      try { return localStorage.getItem("hadota-language") === "en" ? "en" : "ar"; }
+      catch (_) { return "ar"; }
+    })()
   };
+
+  const TEXT = {
+    ar: {
+      metaDescription: "حَدُّوتَة — مساعدك الذكي العام", sidebar: "القائمة الجانبية", brandLabel: "HADOTA مساعدك الذكي",
+      brandSubtitle: "مساعد ذكاء اصطناعي عام", newChat: "محادثة جديدة", history: "محادثاتك السابقة", conversationList: "قائمة المحادثات",
+      ready: "جاهز", temporaryNoAccount: "محادثات مؤقتة — بدون حساب", endSession: "إنهاء الجلسة وحذف المحادثات",
+      openMenu: "فتح قائمة المحادثات", workspace: "مساحة العمل", publicLabel: "عام", transcript: "سجل المحادثة",
+      welcome: "أهلًا بك في حَدُّوتَة", welcomeTitleStart: "كل حكاية تبدأ", welcomeTitleEnd: "بسؤال وفكرة جديدة.",
+      welcomeDescription: "مساحتك للتفكير والتعلّم والإبداع بمساعدة الذكاء الاصطناعي.", welcomePrompt: "اكتب فكرتك وابدأ حوارك.",
+      suggestLearn: "تعلّم شيئًا جديدًا", suggestExplore: "استكشف فكرة جديدة", suggestPlan: "نظّم أفكارك وخطّط",
+      promptLearn: "ساعدني أتعلم مهارة جديدة خطوة بخطوة.", promptExplore: "ساعدني في استكشاف فكرة جديدة خطوة بخطوة.",
+      promptPlan: "ساعدني في تنظيم أفكاري ووضع خطة واضحة.", composer: "كتابة الرسائل", messageLabel: "نص الرسالة",
+      messagePlaceholder: "اكتب رسالتك هنا...", keyboardHint: "Enter للإرسال · Shift + Enter لسطر جديد", send: "إرسال",
+      privacy: "المحادثات مؤقتة. لا ترسل كلمات مرور أو مفاتيح API أو بيانات حساسة؛ تُحذف المحادثات عند انتهاء الجلسة أو إعادة تشغيل التطبيق.",
+      sending: "جارٍ الإرسال", you: "أنت", assistant: "حَدُّوتَة", pending: "جارٍ تجهيز الرد...", copy: "نسخ النص",
+      copied: "تم نسخ النص.", copyFail: "تعذر النسخ. يمكنك تحديد النص ونسخه يدويًا.", continueAnswer: "كمّل الإجابة",
+      operationFailed: "تعذر إكمال العملية.", continuing: "جارٍ الاستكمال...", continueFailed: "تعذر استكمال الإجابة.",
+      genericFailure: "حدث خطأ. حاول إرسال رسالتك مرة أخرى.", requestFailed: "لم يمكن إكمال الطلب. تحقق من الاتصال وحاول مرة أخرى.",
+      retry: "إعادة المحاولة", sendFailed: "تعذر إرسال الرسالة.", rateLimit: "تجاوزت حدّ الطلبات. انتظر قليلًا ثم حاول مجددًا.",
+      unavailable: "الخدمة غير متاحة حاليًا. حاول مرة أخرى لاحقًا.", noAccess: "تعذر الوصول للمحتوى. حاول بدء محادثة جديدة.",
+      disconnected: "غير متصل", deleteFailed: "تعذر حذف المحادثة.", confirmEnd: "هل تريد إنهاء الجلسة وحذف المحادثات المؤقتة؟",
+      ended: "تم إنهاء الجلسة وبدء جلسة جديدة.", endFailed: "تعذر إنهاء الجلسة.", startupFailed: "تعذر تشغيل التطبيق. تحقق من اتصالك وحاول مجددًا."
+    },
+    en: {
+      metaDescription: "HADOTA — your public AI assistant", sidebar: "Sidebar", brandLabel: "HADOTA AI assistant",
+      brandSubtitle: "PUBLIC AI ASSISTANT", newChat: "New chat", history: "Your conversations", conversationList: "Conversation list",
+      ready: "Ready", temporaryNoAccount: "Temporary chats · No account", endSession: "End session and delete chats",
+      openMenu: "Open conversation menu", workspace: "Workspace", publicLabel: "Public", transcript: "Conversation transcript",
+      welcome: "Welcome to HADOTA", welcomeTitleStart: "Every story begins", welcomeTitleEnd: "with a question and a new idea.",
+      welcomeDescription: "A space to think, learn, and create with the help of AI.", welcomePrompt: "Write an idea and start a conversation.",
+      suggestLearn: "Learn something new", suggestExplore: "Explore a new idea", suggestPlan: "Organize ideas and make a plan",
+      promptLearn: "Help me learn a new skill step by step.", promptExplore: "Help me explore a new idea step by step.",
+      promptPlan: "Help me organize my ideas and make a clear plan.", composer: "Message composer", messageLabel: "Message text",
+      messagePlaceholder: "Write your message here...", keyboardHint: "Enter to send · Shift + Enter for a new line", send: "Send",
+      privacy: "Chats are temporary. Do not send passwords, API keys, or sensitive information. Chats are removed when the session ends or the app restarts.",
+      sending: "Sending", you: "You", assistant: "HADOTA", pending: "Preparing a reply...", copy: "Copy text",
+      copied: "Text copied.", copyFail: "Could not copy. Select and copy the text manually.", continueAnswer: "Continue answer",
+      operationFailed: "Could not complete the operation.", continuing: "Continuing...", continueFailed: "Could not continue the answer.",
+      genericFailure: "Something went wrong. Please send your message again.", requestFailed: "The request could not be completed. Check your connection and try again.",
+      retry: "Retry", sendFailed: "Could not send the message.", rateLimit: "Request limit reached. Wait a moment, then try again.",
+      unavailable: "The service is currently unavailable. Please try again later.", noAccess: "Could not access this conversation. Try starting a new chat.",
+      disconnected: "Disconnected", deleteFailed: "Could not delete the conversation.", confirmEnd: "End this session and delete its temporary chats?",
+      ended: "Session ended. A new session has started.", endFailed: "Could not end the session.", startupFailed: "Could not start the app. Check your connection and try again."
+    }
+  };
+
+  const t = (key) => TEXT[state.language][key] || key;
+  const displayTitle = (title) =>
+    !title || title === "\u0645\u062d\u0627\u062f\u062b\u0629 \u062c\u062f\u064a\u062f\u0629" ? t("newChat") : title;
+
+  function applyLanguage() {
+    const language = state.language;
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+    document.body.classList.toggle("lang-en", language === "en");
+    document.querySelectorAll("[data-i18n]").forEach((element) => {
+      const value = t(element.dataset.i18n);
+      const attribute = element.dataset.i18nAttr;
+      if (attribute) element.setAttribute(attribute, value);
+      else element.textContent = value;
+    });
+    document.querySelectorAll("[data-prompt-key]").forEach((button) => {
+      button.dataset.prompt = t(button.dataset.promptKey);
+    });
+    const toggle = $("language-toggle");
+    toggle.textContent = language === "ar" ? "English" : "العربية";
+    toggle.setAttribute("aria-label", language === "ar" ? "Switch to English" : "التبديل إلى العربية");
+  }
 
   const transcript = $("transcript");
   const messages = $("messages");
@@ -75,9 +147,7 @@
     state.busy = busy;
     sendButton.disabled = busy || !state.conversationId;
     input.disabled = false;
-    $("send-label").textContent = busy
-      ? "\u062c\u0627\u0631\u064a \u0627\u0644\u0625\u0631\u0633\u0627\u0644"
-      : "\u0625\u0631\u0633\u0627\u0644";
+    $("send-label").textContent = busy ? t("sending") : t("send");
   }
 
   function setBusy(busy, conversationId = state.conversationId) {
@@ -118,7 +188,8 @@
 
     const label = document.createElement("div");
     label.className = "message-role";
-    label.textContent = role === "user" ? "\u0623\u0646\u062a" : "\u062d\u064e\u062f\u0651\u064f\u0648\u062a\u064e\u0629";
+    label.dataset.i18n = role === "user" ? "you" : "assistant";
+    label.textContent = t(label.dataset.i18n);
     article.appendChild(label);
 
     const body = document.createElement("div");
@@ -132,7 +203,8 @@
 
     if (options.pending) {
       body.classList.add("pending");
-      body.textContent = "\u062c\u0627\u0631\u064d \u062a\u062c\u0647\u064a\u0632 \u0627\u0644\u0631\u062f...";
+      body.dataset.i18n = "pending";
+      body.textContent = t("pending");
       article.dataset.pending = "true";
     }
 
@@ -141,13 +213,14 @@
       actions.className = "message-actions";
       const copy = document.createElement("button");
       copy.type = "button";
-      copy.textContent = "\u0646\u0633\u062e \u0627\u0644\u0646\u0635";
+      copy.dataset.i18n = "copy";
+      copy.textContent = t("copy");
       copy.addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(content);
-          showToast("\u062a\u0645 \u0646\u0633\u062e \u0627\u0644\u0646\u0635.");
+          showToast(t("copied"));
         } catch (_) {
-          showToast("\u062a\u0639\u0630\u0631 \u0627\u0644\u0646\u0633\u062e. \u064a\u0645\u0643\u0646\u0643 \u062a\u062d\u062f\u064a\u062f \u0627\u0644\u0646\u0635 \u0648\u0646\u0633\u062e\u0647 \u064a\u062f\u0648\u064a\u064b\u0627.");
+          showToast(t("copyFail"));
         }
       });
       actions.appendChild(copy);
@@ -156,7 +229,8 @@
         const continueButton = document.createElement("button");
         continueButton.type = "button";
         continueButton.className = "continue-answer-button";
-        continueButton.textContent = "\u0643\u0645\u0651\u0644 \u0627\u0644\u0625\u062c\u0627\u0628\u0629";
+        continueButton.dataset.i18n = "continueAnswer";
+        continueButton.textContent = t("continueAnswer");
         continueButton.addEventListener("click", () => {
           continueMessage(article, continueButton);
         });
@@ -186,8 +260,8 @@
       button.type = "button";
       button.className = "conversation-item";
       button.classList.toggle("active", item.conversation_id === state.conversationId);
-      button.textContent = item.title || "\u0645\u062d\u0627\u062f\u062b\u0629 \u062c\u062f\u064a\u062f\u0629";
-      button.title = item.title || "\u0645\u062d\u0627\u062f\u062b\u0629 \u062c\u062f\u064a\u062f\u0629";
+      button.textContent = displayTitle(item.title);
+      button.title = displayTitle(item.title);
       button.addEventListener("click", () => openConversation(item.conversation_id));
       list.appendChild(button);
     }
@@ -215,7 +289,7 @@
     if (navigation !== navigationVersion) return;
     state.conversationId = data.conversation_id;
     syncBusyUI();
-    $("current-title").textContent = data.title || "\u0645\u062d\u0627\u062f\u062b\u0629 \u062c\u062f\u064a\u062f\u0629";
+    $("current-title").textContent = displayTitle(data.title);
     showWelcome();
     await refreshConversations();
     closeSidebar();
@@ -230,7 +304,7 @@
       if (navigation !== navigationVersion) return;
       state.conversationId = data.conversation_id;
       syncBusyUI();
-      $("current-title").textContent = data.title || "\u0645\u062d\u0627\u062f\u062b\u0629 \u062c\u062f\u064a\u062f\u0629";
+      $("current-title").textContent = displayTitle(data.title);
       messages.replaceChildren();
       welcome.hidden = true;
 
@@ -255,7 +329,7 @@
       transcript.scrollTop = transcript.scrollHeight;
     } catch (error) {
       if (navigation !== navigationVersion) return;
-      handleError(error, "\u062a\u0639\u0630\u0631 \u0625\u0643\u0645\u0627\u0644 \u0627\u0644\u0639\u0645\u0644\u064a\u0629.");
+      handleError(error, t("operationFailed"));
     }
   }
 
@@ -272,7 +346,7 @@
 
     const oldLabel = button.textContent;
     button.disabled = true;
-    button.textContent = "\u062c\u0627\u0631\u064a \u0627\u0633\u062a\u0643\u0645\u0627\u0644...";
+    button.textContent = t("continuing");
     setBusy(true, conversationId);
     showNotice("");
 
@@ -287,7 +361,7 @@
           renderMessageContent(body, data.content || "");
 
           if (data.continuation_available === true) {
-            button.textContent = "\u0643\u0645\u0651\u0644 \u0627\u0644\u0625\u062c\u0627\u0628\u0629";
+            button.textContent = t("continueAnswer");
             button.disabled = false;
           } else {
             button.remove();
@@ -310,7 +384,7 @@
         button.textContent = oldLabel;
       }
       if (state.conversationId === conversationId) {
-        handleError(error, "\u062a\u0639\u0630\u0651\u0631 \u0627\u0633\u062a\u0643\u0645\u0627\u0644 \u0627\u0644\u0625\u062c\u0627\u0628\u0629.");
+        handleError(error, t("continueFailed"));
       }
     } finally {
       setBusy(false, conversationId);
@@ -365,11 +439,11 @@
         addMessage("assistant", data.content || "", {
           continuationAvailable: data.continuation_available === true
         });
-        setConnection(true, "\u062c\u0627\u0647\u0632");
+        setConnection(true, t("ready"));
       } else {
         addMessage(
           "assistant",
-          "\u062d\u062f\u062b \u062e\u0637\u0623. \u062d\u0627\u0648\u0644 \u0625\u0631\u0633\u0627\u0644 \u0631\u0633\u0627\u0644\u062a\u0643 \u0645\u0631\u0629 \u0623\u062e\u0631\u0649."
+          t("genericFailure")
         );
       }
 
@@ -384,13 +458,14 @@
 
       const failed = addMessage(
         "assistant",
-        "\u0644\u0645 \u064a\u0645\u0643\u0646 \u0625\u0643\u0645\u0627\u0644 \u0627\u0644\u0637\u0644\u0628. \u062a\u062d\u0642\u0642 \u0645\u0646 \u0627\u0644\u0627\u062a\u0635\u0627\u0644 \u0648\u062d\u0627\u0648\u0644 \u0645\u0631\u0629 \u0623\u062e\u0631\u0649."
+        t("requestFailed")
       );
 
       const retry = document.createElement("button");
       retry.type = "button";
       retry.className = "text-button";
-      retry.textContent = "\u0625\u0639\u0627\u062f\u0629 \u0627\u0644\u0645\u062d\u0627\u0648\u0644\u0629";
+      retry.dataset.i18n = "retry";
+      retry.textContent = t("retry");
       retry.addEventListener("click", () => {
         failed.remove();
         sendMessage(content, {
@@ -403,7 +478,7 @@
       actions.className = "message-actions";
       actions.appendChild(retry);
       failed.appendChild(actions);
-      handleError(error, "\u062a\u0639\u0630\u0631 \u0625\u0631\u0633\u0627\u0644 \u0627\u0644\u0631\u0633\u0627\u0644\u0629.");
+      handleError(error, t("sendFailed"));
     } finally {
       setBusy(false, conversationId);
       if (state.conversationId === conversationId) {
@@ -414,15 +489,15 @@
 
   function handleError(error, fallback) {
     const message = error.status === 429
-      ? "\u062a\u062c\u0627\u0648\u0632\u062a \u062d\u062f\u0648\u062f \u0627\u0644\u0637\u0644\u0628\u0627\u062a. \u0627\u0646\u062a\u0638\u0631 \u0642\u0644\u064a\u0644\u064b\u0627 \u062b\u0645 \u062d\u0627\u0648\u0644 \u0645\u062c\u062f\u062f\u064b\u0627."
+      ? t("rateLimit")
       : error.status === 503
-        ? "\u0627\u0644\u062e\u062f\u0645\u0629 \u063a\u064a\u0631 \u0645\u062a\u0627\u062d\u0629. \u062a\u0623\u0643\u062f \u0645\u0646 \u0623\u0646 \u0627\u0644\u0646\u0645\u0648\u0630\u062c \u064a\u0639\u0645\u0644 \u0628\u0634\u0643\u0644 \u0635\u062d\u064a\u062d."
+        ? t("unavailable")
         : error.status === 401 || error.status === 404
-          ? "\u062a\u0639\u0630\u0631 \u0627\u0644\u0648\u0635\u0648\u0644 \u0644\u0644\u0645\u062d\u062a\u0648\u0649. \u062d\u0627\u0648\u0644 \u0628\u062f\u0621 \u0645\u062d\u0627\u062f\u062b\u0629 \u062c\u062f\u064a\u062f\u0629."
+          ? t("noAccess")
           : fallback;
 
     showNotice(message);
-    setConnection(false, "\u063a\u064a\u0631 \u0645\u062a\u0635\u0644");
+    setConnection(false, t("disconnected"));
     showToast(message);
   }
 
@@ -452,12 +527,29 @@
     try {
       await createConversation();
     } catch (error) {
-      handleError(error, "\u062a\u0639\u0630\u0631 \u062d\u0630\u0641 \u0627\u0644\u0645\u062d\u0627\u062f\u062b\u0629.");
+      handleError(error, t("deleteFailed"));
     }
   });
 
   $("menu-toggle").addEventListener("click", () => {
     $("sidebar").classList.toggle("open");
+  });
+
+  $("language-toggle").addEventListener("click", () => {
+    const previousTitle = $("current-title").textContent;
+    const previousStatus = $("connection-label").textContent;
+    const wasConnected = previousStatus === TEXT[state.language].ready;
+    state.language = state.language === "ar" ? "en" : "ar";
+    try { localStorage.setItem("hadota-language", state.language); } catch (_) {}
+    applyLanguage();
+    renderConversationList();
+    if ([TEXT.ar.newChat, TEXT.en.newChat].includes(previousTitle)) {
+      $("current-title").textContent = t("newChat");
+    }
+    if (wasConnected || previousStatus === TEXT[state.language === "ar" ? "en" : "ar"].disconnected) {
+      setConnection(wasConnected, wasConnected ? t("ready") : t("disconnected"));
+    }
+    syncBusyUI();
   });
 
   document.querySelectorAll("[data-prompt]").forEach((button) => {
@@ -470,7 +562,7 @@
 
   $("end-session").addEventListener("click", async () => {
     if (state.activeRequests.size > 0 || state.closing) return;
-    if (!confirm("\u0647\u0644 \u062a\u0631\u064a\u062f \u0625\u0646\u0647\u0627\u0621 \u0627\u0644\u062c\u0644\u0633\u0629 \u0648\u062d\u0630\u0641 \u0627\u0644\u0645\u062d\u0627\u062f\u062b\u0627\u062a \u0627\u0644\u0645\u0624\u0642\u062a\u0629\u061f")) return;
+    if (!confirm(t("confirmEnd"))) return;
 
     state.closing = true;
     try {
@@ -481,12 +573,12 @@
       state.conversations = [];
       renderConversationList();
       showWelcome();
-      $("current-title").textContent = "\u0645\u062d\u0627\u062f\u062b\u0629 \u062c\u062f\u064a\u062f\u0629";
+      $("current-title").textContent = t("newChat");
       await ensureSession();
       await createConversation();
-      showToast("\u062a\u0645 \u0625\u0646\u0647\u0627\u0621 \u0627\u0644\u062c\u0644\u0633\u0629 \u0648\u0628\u062f\u0621 \u062c\u0644\u0633\u0629 \u062c\u062f\u064a\u062f\u0629.");
+      showToast(t("ended"));
     } catch (error) {
-      handleError(error, "\u062a\u0639\u0630\u0631 \u0625\u0646\u0647\u0627\u0621 \u0627\u0644\u062c\u0644\u0633\u0629.");
+      handleError(error, t("endFailed"));
     } finally {
       state.closing = false;
     }
@@ -507,7 +599,7 @@
     try {
       await ensureSession();
       await refreshConversations();
-      setConnection(true, "\u062c\u0627\u0647\u0632");
+      setConnection(true, t("ready"));
 
       if (state.conversations.length) {
         await openConversation(state.conversations[0].conversation_id);
@@ -515,9 +607,10 @@
         await createConversation();
       }
     } catch (error) {
-      handleError(error, "\u062a\u0639\u0630\u0631 \u062a\u0634\u063a\u064a\u0644 \u0627\u0644\u062a\u0637\u0628\u064a\u0642. \u062a\u0623\u0643\u062f \u0645\u0646 \u0623\u0646 HADOTA \u064a\u0639\u0645\u0644.");
+      handleError(error, t("startupFailed"));
     }
   }
 
+  applyLanguage();
   init();
 })();
