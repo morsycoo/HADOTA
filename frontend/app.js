@@ -21,7 +21,7 @@
 
   const TEXT = {
     ar: {
-      metaDescription: "حَدُّوتَة — مساعدك الذكي العام", sidebar: "القائمة الجانبية", brandLabel: "HADOTA مساعدك الذكي",
+      metaDescription: "حَدُّوتَة — مساعدك الذكي العام", sidebar: "القائمة الجانبية", brandLabel: "حَدُّوتَة مساعدك الذكي", brandName: "حَدُّوتَة",
       brandSubtitle: "مساعد ذكاء اصطناعي عام", newChat: "محادثة جديدة", history: "محادثاتك السابقة", conversationList: "قائمة المحادثات",
       ready: "جاهز", temporaryNoAccount: "محادثات مؤقتة — بدون حساب", endSession: "إنهاء الجلسة وحذف المحادثات",
       openMenu: "فتح قائمة المحادثات", workspace: "مساحة العمل", publicLabel: "عام", transcript: "سجل المحادثة",
@@ -44,7 +44,7 @@
       ended: "تم إنهاء الجلسة وبدء جلسة جديدة.", endFailed: "تعذر إنهاء الجلسة.", startupFailed: "تعذر تشغيل التطبيق. تحقق من اتصالك وحاول مجددًا."
     },
     en: {
-      metaDescription: "HADOTA — your public AI assistant", sidebar: "Sidebar", brandLabel: "HADOTA AI assistant",
+      metaDescription: "HADOTA — your public AI assistant", sidebar: "Sidebar", brandLabel: "HADOTA AI assistant", brandName: "HADOTA",
       brandSubtitle: "PUBLIC AI ASSISTANT", newChat: "New chat", history: "Your conversations", conversationList: "Conversation list",
       ready: "Ready", temporaryNoAccount: "Temporary chats · No account", endSession: "End session and delete chats",
       openMenu: "Open conversation menu", workspace: "Workspace", publicLabel: "Public", transcript: "Conversation transcript",
