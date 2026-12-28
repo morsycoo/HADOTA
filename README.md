@@ -56,6 +56,13 @@ The project is deliberately more than a chat window. Across a month of developme
 | **Web response mode** | Non-streaming request/response |
 | **Recorded verification snapshot** | 366 tests passed, 3 real-Ollama smoke tests passed, 91% reported coverage |
 
+### Free hosted demo option
+
+The web app can use either local Ollama or a hosted Groq runtime. See
+[`docs/FREE_LIVE_DEMO.md`](docs/FREE_LIVE_DEMO.md) and `render.yaml` for the
+free-tier demo setup. Provider quotas and free hosting behavior can change;
+keep the Groq key in server-side secret settings only.
+
 The figures above describe a specific recorded run and development environment. They are evidence from that run, not a promise that every machine, dependency set, or future revision will produce identical results.
 
 ---

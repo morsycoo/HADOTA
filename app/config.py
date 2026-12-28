@@ -22,6 +22,9 @@ class RuntimeSettings(BaseModel):
     )
 
     ollama_host: str = "http://127.0.0.1:11434"
+    runtime_provider: Literal["ollama", "groq"] = "ollama"
+    groq_base_url: str = "https://api.groq.com/openai/v1"
+    groq_api_key: str | None = None
     model_name: str = "qwen3.8:27b"
     cookie_secure: bool = False
     allowed_origins: str = ""
@@ -143,6 +146,9 @@ class RuntimeSettings(BaseModel):
 
 ENV_FIELD_MAPPING = {
     "OLLAMA_HOST": "ollama_host",
+    "RUNTIME_PROVIDER": "runtime_provider",
+    "GROQ_BASE_URL": "groq_base_url",
+    "GROQ_API_KEY": "groq_api_key",
     "MODEL_NAME": "model_name",
     "COOKIE_SECURE": "cookie_secure",
     "ALLOWED_ORIGINS": "allowed_origins",

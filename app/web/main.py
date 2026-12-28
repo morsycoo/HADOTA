@@ -25,6 +25,7 @@ from app.cli import create_conversation_service_with_runtime
 from app.config import load_settings, validate_public_mode_settings
 from app.runtime.exceptions import RuntimeErrorBase
 from app.runtime.ollama_runtime import OllamaRuntime
+from app.runtime.groq_runtime import GroqRuntime
 from app.web.schemas import (
     ConversationResponse,
     CreateConversationRequest,
@@ -211,7 +212,10 @@ def create_app(
             cleanup_task = asyncio.create_task(cleanup_expired_sessions())
 
             if service_factory is None:
-                runtime = OllamaRuntime(settings=settings)
+                if settings.runtime_provider == "groq":
+                    runtime = GroqRuntime(settings=settings)
+                else:
+                    runtime = OllamaRuntime(settings=settings)
                 application.state.runtime = runtime
                 application.state.create_conversation_service = (
                     lambda: create_conversation_service_with_runtime(runtime)
