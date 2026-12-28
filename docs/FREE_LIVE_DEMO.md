@@ -1,9 +1,8 @@
 # HADOTA free live demo setup
 
-This setup uses Render's free Python web service and Groq's hosted
-`qwen/qwen3.8-27b` inference API. Free tiers have usage limits and the Render
-service may sleep while idle. This is a portfolio demo configuration, not a
-production deployment.
+This setup uses a free Python web host and Groq's hosted `qwen/qwen3.8-27b`
+inference API. Free tiers have usage limits and may sleep while idle. This is a
+portfolio demo configuration, not a production deployment.
 
 ## Runtime changes
 
@@ -16,19 +15,25 @@ JavaScript or committed to the repository.
 
 1. Create a free Groq account and generate an API key. Confirm that the free
    account can access `qwen/qwen3.8-27b` and note its current quota.
-2. Create a Render web service from this GitHub repository and select the
-   `render.yaml` blueprint. Choose the Free plan.
-3. Set `GROQ_API_KEY` in Render's secret environment variables.
-4. After Render gives the service its HTTPS URL, set `ALLOWED_ORIGINS` to that
-   exact origin, for example `https://your-service.onrender.com` (no path or
+2. Import this GitHub repository into Vercel on its free Hobby plan. The root
+   `main.py` exports the FastAPI app for Vercel's Python runtime.
+3. Add `RUNTIME_PROVIDER=groq`, `MODEL_NAME=qwen/qwen3.8-27b`,
+   `GROQ_BASE_URL=https://api.groq.com/openai/v1`, and `GROQ_API_KEY` in the
+   Vercel project environment variables. Store the API key as a secret.
+4. After Vercel assigns the project its HTTPS URL, set `PUBLIC_MODE=true`,
+   `COOKIE_SECURE=true`, and `ALLOWED_ORIGINS` to that exact origin (no path or
    trailing slash).
 5. Deploy and check `/api/health`, then `/api/ready`, then send a short Arabic
-   and English chat prompt. The first request after idle may be delayed while
-   the free web service wakes.
+   and English chat prompt.
 
-Do not enable a paid plan or add billing details if the requirement is zero
-spending. Verify the provider's current free-tier quota in its account console;
-availability and quotas can change. Do not expose Ollama's port 11434.
+Vercel Hobby is serverless. HADOTA's current session and rate-limit state lives
+in process memory, so multiple concurrent function instances can have separate
+session state. Treat this as a low-traffic portfolio demo; reliable multi-user
+use needs shared session storage and rate limiting.
+
+Do not enable a paid plan if the requirement is zero spending. Verify the
+provider's current free-tier quota in its account console; availability and
+quotas can change. Do not expose Ollama's port 11434.
 
 ## Local smoke check with the hosted runtime
 
