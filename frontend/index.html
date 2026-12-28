@@ -87,10 +87,19 @@
                     placeholder="اكتب رسالتك هنا..." data-i18n="messagePlaceholder" data-i18n-attr="placeholder" required></textarea>
           <div class="composer-bottom">
             <span data-i18n="keyboardHint">Enter للإرسال · Shift + Enter لسطر جديد</span>
-            <button id="send-button" class="send-button" type="submit"
-                    aria-label="إرسال الرسالة" data-i18n="send" data-i18n-attr="aria-label">
-              <span id="send-label" data-i18n="send">إرسال</span><span aria-hidden="true">?</span>
-            </button>
+            <div class="composer-actions">
+              <button id="voice-button" class="voice-button" type="button" aria-label="إملاء رسالة بالصوت"
+                      title="التعرّف على الكلام عبر المتصفح" data-i18n="voiceIdle" data-i18n-attr="aria-label">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="2.5" width="6" height="12" rx="3"></rect>
+                  <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"></path>
+                </svg>
+              </button>
+              <button id="send-button" class="send-button" type="submit"
+                      aria-label="إرسال الرسالة" data-i18n="send" data-i18n-attr="aria-label">
+                <span id="send-label" data-i18n="send">إرسال</span><span aria-hidden="true">?</span>
+              </button>
+            </div>
           </div>
         </form>
         <p class="privacy-note" data-i18n="privacy">المحادثات مؤقتة. لا ترسل كلمات مرور أو مفاتيح API أو بيانات حساسة؛ تُحذف المحادثات عند انتهاء الجلسة أو إعادة تشغيل التطبيق.</p>

@@ -10,6 +10,9 @@
     sessionReady: false,
     sessionId: null,
     closing: false,
+    voiceRecognition: null,
+    voiceText: "",
+    voiceError: "",
     language: (() => {
       try { return localStorage.getItem("hadota-language") === "en" ? "en" : "ar"; }
       catch (_) { return "ar"; }
@@ -27,8 +30,10 @@
       suggestLearn: "تعلّم شيئًا جديدًا", suggestExplore: "استكشف فكرة جديدة", suggestPlan: "نظّم أفكارك وخطّط",
       promptLearn: "ساعدني أتعلم مهارة جديدة خطوة بخطوة.", promptExplore: "ساعدني في استكشاف فكرة جديدة خطوة بخطوة.",
       promptPlan: "ساعدني في تنظيم أفكاري ووضع خطة واضحة.", composer: "كتابة الرسائل", messageLabel: "نص الرسالة",
+      voiceIdle: "إملاء رسالة بالصوت", voiceListening: "جارٍ الاستماع — اضغط لإيقاف التسجيل", voiceUnsupported: "التعرّف على الكلام غير مدعوم في هذا المتصفح.",
+      voicePermission: "لم يُسمح باستخدام الميكروفون. تحقق من إذن المتصفح.", voiceNoSpeech: "لم ألتقط كلامًا واضحًا. حاول مرة أخرى.", voiceFailed: "تعذر تشغيل التعرّف على الكلام. حاول مرة أخرى.",
       messagePlaceholder: "اكتب رسالتك هنا...", keyboardHint: "Enter للإرسال · Shift + Enter لسطر جديد", send: "إرسال",
-      privacy: "المحادثات مؤقتة. لا ترسل كلمات مرور أو مفاتيح API أو بيانات حساسة؛ تُحذف المحادثات عند انتهاء الجلسة أو إعادة تشغيل التطبيق.",
+      privacy: "المحادثات مؤقتة. لا ترسل كلمات مرور أو مفاتيح API أو بيانات حساسة؛ تُحذف المحادثات عند انتهاء الجلسة أو إعادة تشغيل التطبيق. عند الإملاء، يتولى المتصفح التعرّف على الصوت ولا يصل إلى HADOTA إلا النص الناتج.",
       sending: "جارٍ الإرسال", you: "أنت", assistant: "حَدُّوتَة", pending: "جارٍ تجهيز الرد...", copy: "نسخ النص",
       copied: "تم نسخ النص.", copyFail: "تعذر النسخ. يمكنك تحديد النص ونسخه يدويًا.", continueAnswer: "كمّل الإجابة",
       operationFailed: "تعذر إكمال العملية.", continuing: "جارٍ الاستكمال...", continueFailed: "تعذر استكمال الإجابة.",
@@ -48,8 +53,10 @@
       suggestLearn: "Learn something new", suggestExplore: "Explore a new idea", suggestPlan: "Organize ideas and make a plan",
       promptLearn: "Help me learn a new skill step by step.", promptExplore: "Help me explore a new idea step by step.",
       promptPlan: "Help me organize my ideas and make a clear plan.", composer: "Message composer", messageLabel: "Message text",
+      voiceIdle: "Dictate a message", voiceListening: "Listening — click to stop", voiceUnsupported: "Speech recognition is not supported in this browser.",
+      voicePermission: "Microphone access was denied. Check your browser permission.", voiceNoSpeech: "I didn’t hear clear speech. Please try again.", voiceFailed: "Speech recognition could not start. Please try again.",
       messagePlaceholder: "Write your message here...", keyboardHint: "Enter to send · Shift + Enter for a new line", send: "Send",
-      privacy: "Chats are temporary. Do not send passwords, API keys, or sensitive information. Chats are removed when the session ends or the app restarts.",
+      privacy: "Chats are temporary. Do not send passwords, API keys, or sensitive information. Chats are removed when the session ends or the app restarts. For dictation, your browser handles speech recognition; HADOTA receives only the resulting text.",
       sending: "Sending", you: "You", assistant: "HADOTA", pending: "Preparing a reply...", copy: "Copy text",
       copied: "Text copied.", copyFail: "Could not copy. Select and copy the text manually.", continueAnswer: "Continue answer",
       operationFailed: "Could not complete the operation.", continuing: "Continuing...", continueFailed: "Could not continue the answer.",
@@ -82,6 +89,12 @@
     const toggle = $("language-toggle");
     toggle.textContent = language === "ar" ? "English" : "العربية";
     toggle.setAttribute("aria-label", language === "ar" ? "Switch to English" : "التبديل إلى العربية");
+    if (voiceButton) {
+      voiceButton.setAttribute("aria-label", state.voiceRecognition ? t("voiceListening") : t("voiceIdle"));
+      voiceButton.title = SpeechRecognitionAPI
+        ? (state.voiceRecognition ? t("voiceListening") : t("voiceIdle"))
+        : t("voiceUnsupported");
+    }
   }
 
   const transcript = $("transcript");
@@ -89,6 +102,8 @@
   const welcome = $("welcome");
   const input = $("message-input");
   const sendButton = $("send-button");
+  const voiceButton = $("voice-button");
+  const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
   const notice = $("notice");
   const toast = $("toast");
   let toastTimer;
@@ -147,6 +162,7 @@
     const busy = isConversationBusy(state.conversationId);
     state.busy = busy;
     sendButton.disabled = busy || !state.conversationId;
+    voiceButton.disabled = busy || !SpeechRecognitionAPI;
     input.disabled = false;
     $("send-label").textContent = busy ? t("sending") : t("send");
   }
@@ -507,6 +523,68 @@
     input.style.height = `${Math.min(input.scrollHeight, 180)}px`;
   }
 
+  function setVoiceListening(listening) {
+    voiceButton.classList.toggle("listening", listening);
+    voiceButton.setAttribute("aria-pressed", String(listening));
+    voiceButton.setAttribute("aria-label", listening ? t("voiceListening") : t("voiceIdle"));
+  }
+
+  function startVoiceInput() {
+    if (!SpeechRecognitionAPI) {
+      showToast(t("voiceUnsupported"));
+      return;
+    }
+    if (state.voiceRecognition) {
+      state.voiceRecognition.stop();
+      return;
+    }
+
+    const recognition = new SpeechRecognitionAPI();
+    state.voiceRecognition = recognition;
+    state.voiceText = "";
+    state.voiceError = "";
+    recognition.lang = state.language === "ar" ? "ar-EG" : "en-US";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    recognition.onstart = () => setVoiceListening(true);
+    recognition.onresult = (event) => {
+      for (let index = event.resultIndex; index < event.results.length; index += 1) {
+        if (event.results[index].isFinal) {
+          state.voiceText += event.results[index][0].transcript;
+        }
+      }
+    };
+    recognition.onerror = (event) => {
+      state.voiceError = event.error === "not-allowed" || event.error === "service-not-allowed"
+        ? t("voicePermission")
+        : event.error === "no-speech" ? t("voiceNoSpeech") : t("voiceFailed");
+    };
+    recognition.onend = () => {
+      state.voiceRecognition = null;
+      setVoiceListening(false);
+      if (state.voiceError) {
+        showToast(state.voiceError);
+        return;
+      }
+      const spoken = state.voiceText.trim();
+      if (!spoken) {
+        showToast(t("voiceNoSpeech"));
+        return;
+      }
+      input.value = [input.value.trim(), spoken].filter(Boolean).join(" ");
+      resizeInput();
+      sendMessage(input.value);
+    };
+    try {
+      recognition.start();
+    } catch (_) {
+      state.voiceRecognition = null;
+      setVoiceListening(false);
+      showToast(t("voiceFailed"));
+    }
+  }
+
   function closeSidebar() {
     $("sidebar").classList.remove("open");
   }
@@ -523,6 +601,11 @@
     }
   });
   input.addEventListener("input", resizeInput);
+  voiceButton.addEventListener("click", startVoiceInput);
+  if (!SpeechRecognitionAPI) {
+    voiceButton.disabled = true;
+    voiceButton.title = t("voiceUnsupported");
+  }
 
   $("new-chat").addEventListener("click", async () => {
     try {
