@@ -221,3 +221,20 @@ button:focus-visible, textarea:focus-visible, a:focus-visible {
 }
 .continue-answer-button:hover { border-color: var(--gold); }
 .continue-answer-button:disabled { opacity: .65; cursor: wait; }
+@media (min-width: 761px) and (max-height: 1050px) {
+  .app-shell,
+  .main-panel { height: 100dvh; min-height: 0; }
+  .topbar { min-height: 62px; padding-block: 9px; }
+  .transcript { min-height: 0; overflow-y: auto; padding-block: 18px 10px; }
+  .welcome { margin: clamp(12px, 2vh, 20px) auto 18px; }
+  .welcome-emblem { width: 48px; height: 48px; margin-bottom: 12px; font-size: 27px; border-radius: 15px; }
+  .welcome-kicker { margin-bottom: 8px; }
+  .welcome h1 { font-size: clamp(28px, 3.2vw, 36px); line-height: 1.35; }
+  .welcome > p { font-size: 13px; line-height: 1.65; margin: 10px 0 16px; }
+  .suggestions { gap: 7px; }
+  .suggestions button { padding-block: 9px; }
+  .composer-area { padding-block: 6px 10px; }
+  .composer { padding-block:9px 7px; }
+  #message-input { min-height: 38px; }
+  .privacy-note { margin-top: 6px; }
+}
