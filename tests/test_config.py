@@ -115,7 +115,7 @@ def test_env_file_and_environment_precedence(
         ("request_timeout_seconds", -1),
         ("num_ctx", 0),
         ("max_new_tokens", 0),
-        ("max_new_tokens", 513),
+        ("max_new_tokens", 4097),
         ("temperature", -0.1),
         ("temperature", 2.1),
         ("top_k", 0),

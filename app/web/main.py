@@ -601,6 +601,7 @@ def create_app(
 
         session_id = get_session_id(request)
         manager: SessionManager = request.app.state.session_manager
+        settings = getattr(request.app.state, "settings", None)
 
         def read_conversation():
             # Retrieve the entry without acquiring its generation lock.
@@ -615,7 +616,10 @@ def create_app(
             return {
                 "conversation_id": conversation_id,
                 "title": getattr(entry, "title", None),
-                "continuation_available": entry.service.continuation_available,
+                "continuation_available": (
+                    entry.service.continuation_available
+                    and not getattr(settings, "public_mode", False)
+                ),
                 "messages": [
                     {
                         "role": message.role,
@@ -692,8 +696,11 @@ def create_app(
                     done=True,
                     continuation_available=(
                         entry.service.continuation_available
-                        if isinstance(entry.service.continuation_available, bool)
-                        else False
+                        and not getattr(
+                            getattr(request.app.state, "settings", None),
+                            "public_mode",
+                            False,
+                        )
                     ),
                 )
         except RuntimeErrorBase:
@@ -781,8 +788,11 @@ def create_app(
                     done=True,
                     continuation_available=(
                         entry.service.continuation_available
-                        if isinstance(entry.service.continuation_available, bool)
-                        else False
+                        and not getattr(
+                            getattr(request.app.state, "settings", None),
+                            "public_mode",
+                            False,
+                        )
                     ),
                 )
         except RuntimeErrorBase:

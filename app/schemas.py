@@ -46,7 +46,7 @@ class GenerationRequest(BaseModel):
         default=None,
         strict=True,
         ge=1,
-        le=512,
+        le=4096,
         description="Optional maximum number of generated tokens.",
     )
 

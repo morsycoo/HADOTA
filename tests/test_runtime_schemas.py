@@ -79,7 +79,7 @@ def test_invalid_prompts_are_rejected(
     ("field_name", "invalid_value"),
     [
         ("max_new_tokens", 0),
-        ("max_new_tokens", 513),
+        ("max_new_tokens", 4097),
         ("max_new_tokens", 1.5),
         ("num_ctx", 0),
         ("num_ctx", -1),

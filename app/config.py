@@ -60,7 +60,7 @@ class RuntimeSettings(BaseModel):
     max_new_tokens: int = Field(
         default=512,
         ge=1,
-        le=512,
+        le=4096,
     )
 
     temperature: float = Field(
