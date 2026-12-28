@@ -1,7 +1,7 @@
 <div align="center">
   
   # حَدُّوتَة | HADOTA 
-  · [Live Demo](https://hadota-ai.vercel.app/)
+  ## [Live Demo](https://hadota-ai.vercel.app/)
   ### From local Ollama experiments to a public, bilingual AI assistant
 
   <img src="assets/HADOTA_حَدُّوتَة.png" alt="HADOTA (حَدُّوتَة) — Arabic and English AI Assistant" width="900">
