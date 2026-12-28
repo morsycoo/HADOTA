@@ -135,7 +135,7 @@ flowchart TB
     Q[Qwen model<br/>qwen3.8:27b]
 
     U --> UI
-    UI <-->|Same-origin HTTP + anonymous HttpOnly cookie| API
+    UI <-->|Same-origin HTTP + tab-scoped anonymous session ID| API
     API --> MW --> SM --> CS --> CTX --> RT --> OL --> Q
     Q --> OL --> RT --> CS --> API --> UI
 ```
@@ -196,7 +196,8 @@ flowchart TD
 
 ### Session and privacy model
 
-- Anonymous, server-generated session identifier carried in a cookie with `HttpOnly` and `SameSite` protections.
+- A fresh server-generated session ID on every page load, kept only in tab memory and sent in the `X-Hadota-Session` header.
+- Independent session IDs keep conversation history isolated across tabs and visitors; refreshes and reopened links start empty.
 - No login, registration, username, or password flow.
 - Conversation IDs alone are insufficient to access another session's conversation.
 - Best-effort page-close signaling with a grace period; idle and absolute expiry remain authoritative fallbacks.
@@ -455,7 +456,7 @@ The web layer was intentionally designed with bounded local use in mind. The set
 |---|---|---|
 | `GET` | `/api/health` | Web-process liveness; not dependent on an active generation |
 | `GET` | `/api/ready` | Checks local runtime connectivity and configured model readiness |
-| `POST` | `/api/session` | Creates or resolves the caller's anonymous session and cookie |
+| `POST` | `/api/session` | Creates a fresh anonymous session and returns its ID |
 | `POST` | `/api/session/close` | Best-effort page-close signal with a grace period |
 | `DELETE` | `/api/session` | Ends the caller's current session |
 | `POST` | `/api/conversations` | Creates a conversation within the caller's session |

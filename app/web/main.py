@@ -366,7 +366,11 @@ def create_app(
         return await call_next(request)
 
     def get_session_id(request: Request) -> str:
-        session_id = request.cookies.get(SESSION_COOKIE)
+        # The browser client keeps this opaque ID in tab memory and sends it
+        # explicitly so tabs and visitors never share a cookie-backed session.
+        session_id = request.headers.get("x-hadota-session") or request.cookies.get(
+            SESSION_COOKIE
+        )
 
         if not session_id:
             from fastapi import HTTPException
@@ -482,7 +486,7 @@ def create_app(
 
     @application.post("/api/session", response_model=SessionResponse)
     async def create_session(request: Request, response: Response):
-        """Create an anonymous session and set its opaque cookie."""
+        """Create an anonymous session and return its opaque ID."""
 
         manager: SessionManager = request.app.state.session_manager
 
@@ -506,6 +510,7 @@ def create_app(
             path="/",
         )
 
+        response.headers["X-Hadota-Session"] = session.session_id
         return SessionResponse()
 
     @application.post("/api/session/close")
@@ -521,7 +526,9 @@ def create_app(
         """Delete the current session and clear its cookie."""
 
         manager: SessionManager = request.app.state.session_manager
-        session_id = request.cookies.get(SESSION_COOKIE)
+        session_id = request.headers.get("x-hadota-session") or request.cookies.get(
+            SESSION_COOKIE
+        )
 
         if session_id:
             await asyncio.to_thread(manager.delete_session, session_id)

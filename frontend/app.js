@@ -8,6 +8,7 @@
     busy: false,
     activeRequests: new Set(),
     sessionReady: false,
+    sessionId: null,
     closing: false
   };
 
@@ -26,6 +27,7 @@
       credentials: "same-origin",
       ...options,
       headers: {
+        ...(state.sessionId ? { "X-Hadota-Session": state.sessionId } : {}),
         ...(options.body ? { "Content-Type": "application/json" } : {}),
         ...(options.headers || {})
       }
@@ -33,6 +35,9 @@
 
     let data = {};
     try { data = await response.json(); } catch (_) {}
+    if (path === "/api/session") {
+      data.session_id = response.headers.get("X-Hadota-Session");
+    }
 
     if (!response.ok) {
       const error = new Error(data.error || data.detail || `HTTP ${response.status}`);
@@ -195,15 +200,9 @@
   }
 
   async function ensureSession() {
-    try {
-      await api("/api/conversations");
-      state.sessionReady = true;
-      return;
-    } catch (error) {
-      if (![401, 404].includes(error.status)) throw error;
-    }
-
-    await api("/api/session", { method: "POST" });
+    if (state.sessionReady && state.sessionId) return;
+    const data = await api("/api/session", { method: "POST" });
+    state.sessionId = data.session_id;
     state.sessionReady = true;
   }
 
@@ -477,6 +476,7 @@
     try {
       await api("/api/session", { method: "DELETE" });
       state.sessionReady = false;
+      state.sessionId = null;
       state.conversationId = null;
       state.conversations = [];
       renderConversationList();
@@ -497,6 +497,7 @@
       fetch("/api/session/close", {
         method: "POST",
         credentials: "same-origin",
+        headers: { "X-Hadota-Session": state.sessionId },
         keepalive: true
       }).catch(() => {});
     }
